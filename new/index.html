@@ -285,6 +285,30 @@ footer a{color:#fde68a;font-weight:600;padding:8px 2px;display:inline-block}
       </div>
     </div>
   </section>
+<section class="lw-hooks" aria-label="Quick ways to explore">
+<div class="wrap">
+<p class="lw-hooks-title">Start here — pick a shortcut</p>
+<div class="lw-hook-grid">
+<a class="lw-hook featured" href="#starter-packs"><strong>★ Featured starter packs</strong><span>Garage · Kitchen · Pets — 10 designs for $19.99, LAYER10 saves 10%</span></a>
+<button type="button" class="lw-hook" data-hook="under5"><strong>Under $5 singles</strong><span>171 designs at $3.99–$4.99 — easy first print</span></button>
+<button type="button" class="lw-hook" data-hook="fastest"><strong>⚡ Fastest prints first</strong><span>Sorted by estimated print time, quick wins up top</span></button>
+<button type="button" class="lw-hook" data-hook="nosupport"><strong>✓ No supports needed</strong><span>1,174 simulated print-tested designs, labeled honestly</span></button>
+</div>
+<p class="lw-hooks-title small">Explore a category</p>
+<div class="lw-chips-row">
+<button type="button" data-hook-cat="Garage Help">Garage Help</button>
+<button type="button" data-hook-cat="Kitchen">Kitchen</button>
+<button type="button" data-hook-cat="Pets">Pets</button>
+<button type="button" data-hook-cat="Gothic">Gothic</button>
+<button type="button" data-hook-cat="Kids">Kids</button>
+<button type="button" data-hook-cat="Mom">Mom</button>
+<button type="button" data-hook-cat="Garden">Garden</button>
+<button type="button" data-hook-cat="Gaming">Gaming</button>
+</div>
+<p class="lw-hooks-note">Every design shows picture, price, what it helps with, estimated print time and support label before you buy. No countdowns, no fake reviews — just pick what fits your printer.</p>
+</div>
+</section>
+
 
   <!-- TWO WAYS TO BUY -->
   <section style="background:#211407;color:#fff8e1;padding:22px 0"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between"><div><strong style="font-size:1.35rem">Individual designs (singles)</strong><br>Every single below has picture + what it is + price + supports label.</div><a class="btn btn-orange" href="#all-designs">See all 2,501 singles ↓</a><a class="btn btn-light" href="https://payhip.com/Layerwrightlove">Buy singles on Payhip</a></div></section>
@@ -3200,5 +3224,39 @@ footer{color:#cbd5e1} footer a{color:#7dd3d8}
 .lw-help-form button{background:var(--orange);color:#fff}
 @media(max-width:700px){.hero-grid{padding-top:36px}.btn{min-height:50px}.ap-card a{padding:12px 8px}}
 </style>
+
+<style id="lw-hooks-style">
+.lw-hooks{background:#0b2a4a;color:#fff;padding:28px 0 30px}
+.lw-hooks-title{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.35rem;margin:0 0 14px;color:#fff}
+.lw-hooks-title.small{font-size:1.05rem;margin:22px 0 10px}
+.lw-hook-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.lw-hook{display:block;text-align:left;text-decoration:none;background:#fff;color:#12263a;border:2px solid #0e7c86;border-radius:16px;padding:16px;cursor:pointer;font:inherit;min-height:88px}
+.lw-hook strong{display:block;color:#0b2a4a;font-size:1.05rem;margin-bottom:6px}
+.lw-hook span{color:#475569;line-height:1.4;font-size:.94rem}
+.lw-hook.featured{background:#e6f4ea;border-color:#137333}
+.lw-hook:hover,.lw-hook:focus-visible{border-color:#c2410c;outline:3px solid #7dd3d8;outline-offset:2px}
+.lw-chips-row{display:flex;flex-wrap:wrap;gap:9px}
+.lw-chips-row button{font:inherit;font-weight:800;cursor:pointer;border:2px solid #7dd3d8;background:transparent;color:#fff;border-radius:999px;padding:11px 17px;min-height:46px}
+.lw-chips-row button:hover{background:#0a6b74}
+.lw-hooks-note{color:#dbeafe;line-height:1.5;margin:16px 0 0;max-width:52rem}
+@media(max-width:640px){.lw-hook-grid{grid-template-columns:1fr 1fr}.lw-hook{padding:13px;min-height:96px}.lw-hook span{font-size:.88rem}}
+</style>
+<script id="lw-hooks-script">
+(function(){
+function go(){var el=document.getElementById('all-designs');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}
+function setVal(id,v){var el=document.getElementById(id);if(el){el.value=v;el.dispatchEvent(new Event('change',{bubbles:true}));}}
+function clearSearch(){['q','ap-q'].forEach(function(id){var el=document.getElementById(id);if(el){el.value='';el.dispatchEvent(new Event('input',{bubbles:true}));}});}
+document.querySelectorAll('[data-hook]').forEach(function(b){b.addEventListener('click',function(){
+ var h=b.getAttribute('data-hook');clearSearch();
+ if(h==='under5'){setVal('ap-cat','all');setVal('ap-price','0-5');setVal('ap-sort','price-asc');}
+ if(h==='fastest'){setVal('ap-cat','all');setVal('ap-price','all');setVal('ap-sort','print');}
+ if(h==='nosupport'){setVal('ap-cat','all');setVal('ap-price','all');var f=document.querySelector('[data-apfilter="ok"]');if(f)f.click();}
+ go();
+});});
+document.querySelectorAll('[data-hook-cat]').forEach(function(b){b.addEventListener('click',function(){
+ clearSearch();setVal('ap-price','all');setVal('ap-cat',b.getAttribute('data-hook-cat'));go();
+});});
+})();
+</script>
 </body>
 </html>
