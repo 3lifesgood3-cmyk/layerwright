@@ -3135,5 +3135,70 @@ form.addEventListener('submit',function(e){e.preventDefault();var v=input.value;
 window.LayerwrightFinder={answer:answer,count:function(){return buildIndex().length}};
 })();
 </script>
+
+<style id="lw-professional-palette">
+/* Professional ecommerce palette: navy/teal trust, orange action, cream, green savings */
+:root{--cream:#fff8ec;--cream2:#e8f3f3;--ink:#12263a;--muted:#475569;--orange:#c2410c;--orange-d:#9a3412;--gold:#f59e0b;--yellow:#fde68a;--plum:#0b2a4a;--brown:#0b2a4a;--card:#ffffff;--line:#d9e2ec;--navy:#0b2a4a;--navy2:#123a63;--teal:#0a6b74;--teal-bright:#0e7c86;--green:#137333;--green-bg:#e6f4ea;--radius:18px}
+body{background:var(--cream);color:var(--ink)}
+h1,h2,h3,h4{color:var(--navy)}
+header{background:rgba(255,255,255,.96);border-bottom:2px solid var(--line);box-shadow:0 6px 20px -16px rgba(11,42,74,.5)}
+.logo{color:var(--navy)} .logo-mark{background:linear-gradient(180deg,var(--teal-bright) 0 33%,var(--orange) 33% 66%,var(--navy) 66%)}
+.nav nav a{color:var(--navy)} .nav nav a:hover{background:#e8f3f3}
+.nav nav a[href="#all-designs"]{background:var(--orange)!important;color:#fff!important}
+[role="banner"]{background:var(--navy)!important;color:#fff!important}
+[role="banner"] span{background:var(--green)!important;color:#fff!important}
+.btn-orange,.fab{background:var(--orange);color:#fff;box-shadow:0 4px 0 var(--orange-d)}
+.btn-orange:hover,.fab:hover{background:#a83a0b}
+.btn-dark{background:var(--navy);color:#fff}.btn-light{background:#fff;color:var(--navy);border-color:var(--line)}
+:focus-visible{outline:3px solid var(--teal-bright);outline-offset:2px}
+.hero{background:radial-gradient(900px 520px at 85% 0%,#cdeeed 0%,transparent 60%),radial-gradient(700px 500px at 0% 100%,#ffe4cc 0%,transparent 55%),linear-gradient(180deg,#fffdf7,var(--cream))}
+.eyebrow{background:#dff2f2;color:#07545c}
+.mark{background:linear-gradient(180deg,transparent 55%,#fde68a 55% 92%,transparent 92%)}
+.hero p.lede,.new .sub,.buy .sub{color:#334155}.stats b{color:var(--navy)}.stats span{color:var(--muted)}
+.hero-img{box-shadow:0 30px 60px -20px rgba(11,42,74,.45);border:1px solid var(--line)}
+.band h2,.band p{color:inherit}.b-gothic,.b-pro,.b-holiday{background:linear-gradient(120deg,var(--navy),#0a4a55);color:#fff}
+.b-gothic p,.b-pro p,.b-holiday p{color:#dbeafe}.b-kids,.b-mom{background:linear-gradient(100deg,#e0f2f2,#fff3d6);color:var(--navy)}
+.b-dad{background:linear-gradient(100deg,#ffe4cc,#e0f2f2);color:var(--navy)}
+.new,.buy,.how{background:linear-gradient(180deg,var(--cream),#fffdf7)}
+.pill{border-color:var(--line);color:var(--navy)} .pill[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.search input,.ap-tools input[type=search]{border-color:var(--teal);color:var(--ink);background:#fff}
+.card,.step,.faq details,.note,.ap-card,.bundle-strip figure,.ap-fast{background:#fff;border:1px solid var(--line);box-shadow:0 12px 28px -20px rgba(11,42,74,.45)}
+.card p,.step p,.faq details p,.pay-note,.note{color:#475569}
+.tag{background:#e8f3f3;color:#07545c}.tag.fresh{background:var(--navy);color:#fff}
+.price,.ap-card b{color:var(--navy)} .ask{color:var(--orange)}
+.wave{background:var(--navy);color:#fff}.wave b{color:#7dd3d8}.wave span{color:#dbeafe}
+.group-head{border-bottom-color:var(--teal)} .group-head span,.count,.ap-split{color:var(--muted)}
+.pay-payhip{background:var(--navy);color:#fff}.pay-payhip p{color:#dbeafe}
+.pay-cash{background:#064e3b;color:#fff}.pay-cash p,.pay-cash ol{color:#d1fae5}.pay-cash ol a{color:#6ee7b7}
+.btn-cash{background:#0b7a43;color:#fff;box-shadow:0 4px 0 #065f46}
+.pay-paypal{background:#0b2a4a;color:#fff}.pay-paypal p{color:#dbeafe}
+.spec{background:var(--teal);color:#fff}.step .num{background:var(--orange);box-shadow:0 3px 0 var(--orange-d)}
+.faq summary{color:var(--navy)} .faq summary::after{color:var(--orange)}
+.stores,footer{background:var(--navy);color:#fff}.stores p.lede,.store p{color:#dbeafe}.store{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.2)}
+footer{color:#cbd5e1} footer a{color:#7dd3d8}
+/* Singles catalog */
+.ap-sec h3{color:var(--navy)} .ap-card i,.bundle-samples i{background-color:#fff8ec;border:1px solid var(--line)}
+.ap-card h4{color:var(--navy)} .ap-card p{color:#475569} .ap-card .helps strong{color:var(--teal)}
+.ap-print{background:#eef7f7;border-color:#bfe3e3;color:#334155}
+.ap-support{padding:4px 8px;border-radius:999px;width:fit-content}
+.ap-support.ok{color:var(--green);background:var(--green-bg)} .ap-support.sup{color:#92400e;background:#fef3c7}
+.ap-tools{background:#fff;border:2px solid var(--teal);box-shadow:0 14px 30px -20px rgba(11,42,74,.55)}
+.ap-tools select{border-color:var(--line);background:#fff;color:var(--navy)}
+.ap-tools .clear{background:var(--navy);color:#fff}
+.ap-filter button{border-color:var(--teal);background:#fff;color:#07545c}.ap-filter button.active{background:var(--teal);color:#fff}
+.ap-card a{border-color:var(--orange);color:var(--orange)!important;background:#fff;font-weight:800}
+.ap-card a[href*="payhip.com"]{background:var(--orange);color:#fff!important}
+.ap-card a[href^="mailto:"]{background:var(--navy);border-color:var(--navy);color:#fff!important}
+.bundle-strip figcaption,.bundle-card small{color:#334155}
+/* AI finder */
+.lw-help-btn{background:var(--navy);color:#fff;border:2px solid var(--teal-bright)}
+.lw-help{background:#fff;border-color:var(--line)} .lw-help-head{background:var(--navy);color:#fff}.lw-help-head span{color:#a5e8ec}
+.lw-help-log{background:var(--cream)} .lw-msg{background:#fff;border-color:var(--line);color:var(--ink)}
+.lw-msg.me{background:#e0f2f2;border-color:#99d5d8}.lw-chip{border-color:var(--teal);color:#07545c;background:#fff}
+.lw-rec{background:#fff;border-color:var(--line)} .lw-rec i{background-color:#fff8ec}.lw-rec p{color:var(--muted)}.lw-rec a{color:var(--orange)}
+.lw-help-form{border-top-color:var(--line)} .lw-help-form input{border-color:var(--line);color:var(--ink)}
+.lw-help-form button{background:var(--orange);color:#fff}
+@media(max-width:700px){.hero-grid{padding-top:36px}.btn{min-height:50px}.ap-card a{padding:12px 8px}}
+</style>
 </body>
 </html>
