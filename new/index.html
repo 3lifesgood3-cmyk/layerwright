@@ -225,6 +225,20 @@ footer a{color:#fde68a;font-weight:600;padding:8px 2px;display:inline-block}
   .band{padding:52px 0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+
+.lw-help-btn{position:fixed;right:16px;z-index:61;border:0;cursor:pointer;font:inherit;font-weight:800;background:#211407;color:#fff8e1;padding:13px 20px;border-radius:999px;box-shadow:0 14px 28px -10px rgba(0,0,0,.45);bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.lw-help{position:fixed;right:16px;bottom:calc(132px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:62;width:min(430px,calc(100vw - 32px));max-height:min(640px,calc(100vh - 160px));display:none;flex-direction:column;background:#fffdf6;border:2px solid #ecd9ac;border-radius:20px;box-shadow:0 24px 60px -18px rgba(33,20,7,.5);overflow:hidden}
+.lw-help.open{display:flex}.lw-help-head{background:#211407;color:#fff8e1;padding:14px 16px;display:flex;justify-content:space-between;gap:12px;align-items:start}
+.lw-help-head b{font-size:1.05rem}.lw-help-head span{display:block;color:#fde68a;font-size:.82rem;margin-top:2px}.lw-help-close{background:transparent;border:0;color:#fff;font-size:1.4rem;cursor:pointer;line-height:1}
+.lw-help-log{overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:#fdf6e3}
+.lw-msg{background:#fff;border:1px solid #ecd9ac;border-radius:14px;padding:10px 12px;line-height:1.45;font-size:.94rem}
+.lw-msg.me{align-self:flex-end;background:#ffedd5;border-color:#fdba74;max-width:88%}
+.lw-chips{display:flex;flex-wrap:wrap;gap:7px}.lw-chip{border:1px solid #fdba74;background:#fff;border-radius:999px;padding:7px 10px;cursor:pointer;font:inherit;font-size:.85rem;font-weight:700}
+.lw-recs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.lw-rec{background:#fffdf6;border:1px solid #ecd9ac;border-radius:14px;padding:8px}
+.lw-rec i{display:block;aspect-ratio:1;border-radius:9px;background-repeat:no-repeat;background-color:#fdf6e3}.lw-rec h4{margin:7px 0 3px;font-size:.9rem;line-height:1.2}.lw-rec p{margin:0 0 6px;color:#6b5636;font-size:.8rem;line-height:1.3}
+.lw-rec .price{font-weight:800}.lw-rec a{display:block;margin-top:5px;font-weight:700;color:#c2410c;font-size:.86rem}
+.lw-help-form{display:flex;gap:8px;padding:12px;border-top:1px solid #ecd9ac;background:#fff}.lw-help-form input{flex:1;min-width:0;font:inherit;padding:11px 12px;border:2px solid #ecd9ac;border-radius:999px}.lw-help-form button{border:0;border-radius:999px;background:#f97316;color:#fff;font:inherit;font-weight:800;padding:11px 16px;cursor:pointer}
+@media(max-width:560px){.lw-recs{grid-template-columns:1fr 1fr}.lw-help{right:8px;width:calc(100vw - 16px)}}
 </style>
 </head>
 <body>
@@ -3229,6 +3243,61 @@ document.querySelectorAll("a.jump").forEach(function(a){
   });
 });
 render();
+</script>
+
+<button type="button" class="lw-help-btn" id="lw-help-btn" aria-haspopup="dialog" aria-expanded="false">✦ Tell me what you need</button>
+<section class="lw-help" id="lw-help" role="dialog" aria-label="Layerwright automated design finder">
+ <div class="lw-help-head"><div><b>Layerwright Finder</b><span>Automated helper · searches all 2,501 designs instantly</span></div><button type="button" class="lw-help-close" id="lw-help-close" aria-label="Close finder">×</button></div>
+ <div class="lw-help-log" id="lw-help-log" aria-live="polite"></div>
+ <form class="lw-help-form" id="lw-help-form"><input id="lw-help-input" type="text" placeholder="Tell me what you need…" autocomplete="off" aria-label="Tell me what you need"><button type="submit">Find</button></form>
+</section>
+<script>
+(function(){
+var btn=document.getElementById('lw-help-btn'),panel=document.getElementById('lw-help'),log=document.getElementById('lw-help-log'),form=document.getElementById('lw-help-form'),input=document.getElementById('lw-help-input'),opened=false,index=null;
+var STARTERS=[
+ {title:'Garage Help Starter Pack — 10 STL Designs',desc:'10 no-supports-needed garage helpers in one ZIP.',price:'$19.99',url:'https://payhip.com/b/xIMrh',keys:'garage workshop tools starter bundle pack value spray bottle clamp bucket air gauge battery mirror wheel chock'},
+ {title:'Kitchen Starter Pack — 10 STL Designs',desc:'10 no-supports-needed kitchen helpers in one ZIP.',price:'$19.99',url:'https://payhip.com/b/2neuO',keys:'kitchen cooking starter bundle pack value baking lid grater taco fridge cereal'},
+ {title:'Pets Starter Pack — 10 STL Designs',desc:'10 no-supports-needed pet helpers in one ZIP.',price:'$19.99',url:'https://payhip.com/b/obrJR',keys:'pet pets dog cat bird fish aquarium gecko starter bundle pack value bowl feeder litter'}];
+var SYN={dog:'pet pets bowl leash collar',cat:'pet pets litter scratcher whisker',kid:'kids children toy game',kids:'children toy game',child:'kids toy',mom:'kitchen home gift',dad:'garage tools gift',gift:'holiday mom dad kids gothic',cheap:'value starter',organize:'holder rack tray storage organizer dock',organizer:'holder rack tray storage dock',storage:'holder rack tray dock box',holder:'rack tray dock stand',car:'travel auto garage',workshop:'garage tools pro',tool:'garage pro tools holder',tools:'garage pro holder rack'};
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function add(html,me){var d=document.createElement('div');d.className='lw-msg'+(me?' me':'');d.innerHTML=html;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+function buildIndex(){if(index)return index;index=Array.prototype.map.call(document.querySelectorAll('.ap-card'),function(c){
+ var sec=c.closest('.ap-sec'),grid=c.closest('.ap-grid'),title=(c.querySelector('h4')||{}).textContent||'',desc=(c.querySelector('p')||{}).textContent||'',sup=(c.querySelector('.ap-support')||{}).textContent||'',price=(c.querySelector('b')||{}).textContent||'',buy=c.querySelector('a');
+ return {card:c,title:title,desc:desc,sup:sup,price:price,num:parseFloat(price.replace(/[^0-9.]/g,''))||999,sec:sec?sec.id:'all-designs',secName:sec?((sec.querySelector('h3')||{}).textContent||''):'' ,gridClass:grid?grid.className:'',pic:c.querySelector('i'),buy:buy?buy.href:'',text:(title+' '+desc+' '+sup+' '+(sec?sec.textContent.slice(0,120):'')).toLowerCase()};});return index}
+function faq(q){
+ if(/ship|delivery|mail|physical|arrive/.test(q))return 'No shipping — these are <b>digital STL downloads only</b>, no physical item is mailed. Payhip emails your download link after PayPal checkout. Cash App direct-buy files are emailed after payment is confirmed.';
+ if(/layer10|discount|coupon|code|sale|% off/.test(q))return 'Use <b>LAYER10</b> for <b>10% off</b> on Payhip: <a href="https://payhip.com/Layerwrightlove" target="_blank" rel="noopener">payhip.com/Layerwrightlove</a>';
+ if(/paypal|cash ?app|pay|checkout|buy/.test(q))return 'Pay with <b>PayPal on Payhip</b> for instant download, or <b>Cash App $pennysales100</b> direct — then email <a href="mailto:layerwrightshop@gmail.com">layerwrightshop@gmail.com</a> with the design name. Cash App files are sent after payment is confirmed.';
+ if(/support|print|printer|bed|nozzle|perfect/.test(q))return 'Every design is labeled: <b>1,174 no supports needed</b> and <b>1,327 supports recommended</b> (simulated print-tested for a 220×220&nbsp;mm bed, 0.4&nbsp;mm nozzle). Simulated only — results vary, so no perfect-print guarantee. Ask me for “no supports garage” and I’ll filter.';
+ if(/personal|commercial|sell|license|share|resell/.test(q))return 'Purchases include a <b>personal-use license</b> — print for yourself and gifts. Selling prints needs a commercial license by email: <a href="mailto:layerwrightshop@gmail.com">layerwrightshop@gmail.com</a>. Sharing or reselling the STL files is not allowed.';
+ if(/starter|bundle|pack|value|best deal/.test(q)&&!/garage|kitchen|pet|dog|cat/.test(q))return null;
+ return null}
+function recCard(r){
+ if(r.starter)return '<article class="lw-rec"><h4>'+esc(r.title)+'</h4><p>'+esc(r.desc)+'</p><span style="color:#15803d;font-weight:700">✓ No supports needed (simulated print-tested)</span><br><span class="price">'+r.price+'</span><a href="'+r.url+'" target="_blank" rel="noopener">Buy starter pack on Payhip →</a><a href="#bundles">See bundles in catalog</a></article>';
+ return '<article class="lw-rec"><div class="'+esc(r.gridClass)+'">'+(r.pic?r.pic.outerHTML:'')+'</div><h4>'+esc(r.title)+'</h4><p>'+esc(r.desc)+'</p><span class="ap-support '+(r.sup.indexOf('No supports')>-1?'ok':'sup')+'">'+esc(r.sup)+'</span><br><span class="price">'+esc(r.price)+'</span><a href="#'+esc(r.sec)+'">View in catalog →</a>'+(r.buy?'<a href="'+esc(r.buy)+'">Buy single with Cash App →</a>':'')+'<a href="https://payhip.com/Layerwrightlove" target="_blank" rel="noopener">Singles &amp; bundles on Payhip</a></article>'}
+function answer(raw){
+ var q=raw.trim().toLowerCase();if(!q)return;add(esc(raw),true);
+ var f=faq(q);if(f){add(f);return}
+ var max=null,m=q.match(/under\s*\$?(\d+(?:\.\d+)?)/)||q.match(/\$\s*(\d+(?:\.\d+)?)\s*(?:or less|max)/);if(m)max=parseFloat(m[1]);
+ var noSup=/no supports|support[- ]?free|without supports/.test(q);
+ var stop='i need want looking for a an the something to help with my me please find show designs design print printable stl under or less max'.split(' ');
+ var words=q.replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(function(w){return w.length>2&&stop.indexOf(w)<0});
+ var expanded=words.slice();words.forEach(function(w){if(SYN[w])expanded=expanded.concat(SYN[w].split(' '))});
+ var scored=buildIndex().map(function(r){var score=0;expanded.forEach(function(w){if(r.title.toLowerCase().indexOf(w)>-1)score+=5;else if(r.text.indexOf(w)>-1)score+=2});if(noSup&&r.sup.indexOf('No supports')>-1)score+=4;if(max&&r.num<=max)score+=1;return {r:r,score:score}})
+  .filter(function(x){return x.score>0&&(!noSup||x.r.sup.indexOf('No supports')>-1)&&(!max||x.r.num<=max)})
+  .sort(function(a,b){return b.score-a.score||a.r.num-b.r.num}).slice(0,6).map(function(x){return x.r});
+ var starters=STARTERS.filter(function(s){return expanded.some(function(w){return s.keys.indexOf(w)>-1})||/starter|bundle|pack/.test(q)}).map(function(s){s.starter=true;return s});
+ var out=starters.concat(scored).slice(0,6);
+ if(!out.length){add('I didn’t find a close match in all 2,501 designs. Try a shorter need — “garage holder”, “kitchen rack”, “pet bowl”, “no supports gift” — or email <a href="mailto:layerwrightshop@gmail.com">layerwrightshop@gmail.com</a>. Starter packs are $19.99 on Payhip with code <b>LAYER10</b> for 10% off.');return}
+ add('Here are my top matches — picture, price and supports label on each. Code <b>LAYER10</b> = 10% off on Payhip.<div class="lw-recs">'+out.map(recCard).join('')+'</div>')}
+function greet(){if(opened)return;opened=true;add('<b>Tell me what you need</b> and I’ll search all 2,501 designs + the $19.99 starter packs instantly.<div class="lw-chips" style="margin-top:9px">'+['Garage holder, no supports','Kitchen starter pack','Pet bowl','Gift under $8','How does download work?','Discount code?'].map(function(c){return '<button type="button" class="lw-chip">'+c+'</button>'}).join('')+'</div>');
+ log.querySelectorAll('.lw-chip').forEach(function(ch){ch.addEventListener('click',function(){answer(ch.textContent)})})}
+function toggle(open){panel.classList.toggle('open',open);btn.setAttribute('aria-expanded',open?'true':'false');if(open){greet();setTimeout(function(){input.focus()},50)}}
+btn.addEventListener('click',function(){toggle(!panel.classList.contains('open'))});
+document.getElementById('lw-help-close').addEventListener('click',function(){toggle(false)});
+form.addEventListener('submit',function(e){e.preventDefault();var v=input.value;input.value='';answer(v)});
+window.LayerwrightFinder={answer:answer,count:function(){return buildIndex().length}};
+})();
 </script>
 </body>
 </html>
